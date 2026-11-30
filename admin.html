@@ -551,6 +551,7 @@ MENU=[
   ['pw','비밀번호 설정','관리자 비밀번호 바꾸기',0,0,'Password']
 ];
 var TXL={
+  studio:{l:'첫 화면 아래 소개 문장 (첫 줄 = 큰 문장, 둘째 줄 = 작은 문장)',page:'home',at:'#tStudio'},
   heroT:{l:'큰 제목 (엔터 = 줄바꿈)',page:'home',at:'#tHero'},heroS:{l:'작은 문구',one:1,page:'home',at:'#tHero'},
   aboutBig:{l:'큰 문장 (엔터 = 줄바꿈)',page:'about',at:'#tAbout'},aboutBody:{l:'회사 소개 글',big:1,page:'about',at:'#tAbout'},
   ceoName:{l:'대표 이름 줄',one:1,page:'about',at:'#tCeo'},ceo:{l:'대표 이력 (한 줄에 하나씩)',page:'about',at:'#tCeo'},
@@ -587,6 +588,7 @@ V.hero=function(b){
   var H=heroCur();
   b.innerHTML=chips([['첫 화면','home','#tHero']])+
   '<div class="card"><h3>큰 제목 · 작은 문구</h3><p class="hint">첫 화면 사진 위 왼쪽 아래에 나오는 글입니다.</p>'+txField('heroT')+txField('heroS')+'</div>'+
+  '<div class="card"><h3>소개 문장</h3><p class="hint">첫 화면 바로 아래 "SIKGOONS INTERIOR DESIGN" 밑에 나오는 문장입니다.</p>'+txField('studio')+'</div>'+
   '<div class="card"><h3>슬라이드 사진 ('+H.length+'장)</h3><p class="hint">첫 화면에서 5.5초마다 바뀌는 사진입니다. 맨 위 사진이 가장 먼저 나와요. 가로 사진, 긴 변 2000px 이상을 권장합니다. 3~6장이 적당해요.</p>'+
   '<div class="glist">'+H.map(function(k,i){return '<div class="gi">'+thumb(k)+'<div class="gc"><span>'+(i+1)+'</span><button class="btn sm" type="button" data-hm="-1" data-i="'+i+'" aria-label="앞으로" '+(i?'':'disabled')+'>◀</button><button class="btn sm" type="button" data-hm="1" data-i="'+i+'" aria-label="뒤로" '+(i<H.length-1?'':'disabled')+'>▶</button><button class="btn sm del" type="button" data-hr="'+i+'" '+(H.length>1?'':'disabled')+'>빼기</button></div></div>';}).join('')+'</div>'+
   '<div class="row" style="margin-top:12px"><button class="btn" type="button" id="hAdd">+ 사진 올리기</button>'+(DRAFT.hero?'<button class="btn link" type="button" id="hDef">처음 사진으로</button>':'')+'</div></div>';
