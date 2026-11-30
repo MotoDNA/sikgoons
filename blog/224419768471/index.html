@@ -288,6 +288,50 @@ html.cwait #app{visibility:hidden}
 .arc .more{color:#999}
 @media(max-width:600px){.arc td:first-child{width:86px;font-size:12px}.arc td:last-child{display:none}}
 
+/* Linn & J 형식 메인 */
+.h-ttl{font-family:'Cormorant Garamond','Noto Serif KR',serif;font-weight:400;font-size:clamp(34px,3.6vw,52px);letter-spacing:.01em;margin:0 0 28px}
+.h-sub{margin:-16px 0 26px;font-size:13px;opacity:.6}
+.h-studio .q{margin:22px 0 0;font-family:'Noto Serif KR',serif;font-size:clamp(20px,2vw,28px);line-height:1.6;word-break:keep-all}
+.h-studio .s{margin:8px 0 0;font-family:'Noto Serif KR',serif;font-size:clamp(17px,1.6vw,22px);line-height:1.7;opacity:.85;word-break:keep-all}
+.h-more{margin-top:40px;text-align:center}
+.h-ba{max-width:min(1000px,100%);margin:0 auto}
+.h-lights{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(300px,(100% - 20px)/3)),1fr));gap:10px}
+.h-ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.h-ab .big-line{margin:0}
+.h-body{margin:0 0 24px;font-size:15px;line-height:1.9;opacity:.8;word-break:keep-all}
+.h-ab .facts{margin-top:28px}
+.h-cta{text-align:center;padding-top:clamp(60px,8vw,120px);padding-bottom:clamp(60px,8vw,120px)}
+.h-cta p{font-family:'Noto Serif KR',serif;font-size:clamp(22px,2.4vw,32px);margin:0 0 28px}
+.steps{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media(max-width:900px){.h-ab{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#tReviews .rvhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+#tReviews .rvscore{display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 12px;text-decoration:none;color:inherit}
+#tReviews .rvscore .n{grid-row:span 2;font-family:'Cormorant Garamond','Noto Serif KR',serif;font-size:56px;font-weight:300;line-height:1}
+#tReviews .rvscore .st{font-size:14px;letter-spacing:2px;color:#A88A5C}
+#tReviews .rvscore .c{font-size:13px;opacity:.7;border-bottom:1px solid currentColor;padding-bottom:1px}
+#tReviews .rvfeat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px;padding-top:40px;border-top:1px solid rgba(0,0,0,.1)}
+#tReviews .rvfeat figure{margin:0}
+#tReviews .rvfeat blockquote{margin:0;font-family:'Noto Serif KR',serif;font-size:clamp(18px,1.55vw,22px);line-height:1.7;word-break:keep-all}
+#tReviews .rvfeat blockquote::before{content:"\201C";display:block;font-size:44px;line-height:.6;opacity:.35;margin-bottom:10px}
+#tReviews .rvfeat figcaption{margin-top:16px;font-size:12px;opacity:.6;letter-spacing:.02em}
+#tReviews .rvchips{display:flex;gap:8px;flex-wrap:wrap;margin:64px 0 24px}
+#tReviews .rvchips button{border:1px solid rgba(0,0,0,.15);background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-size:13px;color:#1C1A18;cursor:pointer;transition:background .2s,color .2s}
+#tReviews .rvchips button span{opacity:.55;margin-left:2px}
+#tReviews .rvchips button[aria-pressed=true]{background:#1C1A18;color:#fff;border-color:#1C1A18}
+#tReviews .rvlist{columns:3 300px;column-gap:20px}
+#tReviews .rvcard{break-inside:avoid;margin:0 0 20px;padding:26px 26px 22px;border:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.55);word-break:keep-all}
+#tReviews .rvcard[hidden]{display:none}
+#tReviews .rvcard .st{font-size:12px;letter-spacing:2px;color:#A88A5C}
+#tReviews .rvcard .q{margin:12px 0 0;font-family:'Noto Serif KR',serif;font-size:17px;line-height:1.65}
+#tReviews .rvcard .body{margin:12px 0 0;font-size:14px;line-height:1.85;opacity:.82;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+#tReviews .rvcard.open .body{display:block;-webkit-line-clamp:unset}
+#tReviews .rvcard .tog{margin-top:6px;padding:4px 0;border:0;background:none;font:inherit;font-size:13px;opacity:.7;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#tReviews .rvcard .meta{margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(0,0,0,.08);font-size:12px;opacity:.65}
+#tReviews .rvcard .who{margin:4px 0 0;font-size:12px;opacity:.5}
+#tReviews .rvmore{margin-top:20px;text-align:center}
+#tReviews .rvsrc{margin:36px 0 0;font-size:12px;opacity:.5}
+@media(max-width:760px){#tReviews .rvfeat{grid-template-columns:minmax(0,1fr);gap:28px}}
+
 .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 18px}
 @media(max-width:900px){.bgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.bgrid{grid-template-columns:1fr}}
