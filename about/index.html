@@ -519,7 +519,7 @@ var TXD={studio:'“즐겁게 일하는 사람들이 만드는 행복한 공간�
  f1b:'98곳',f1s:'블로그에 기록한 시공 현장\n(2026년 11월 기준)',f2b:'2019',f2s:'개업 · 양산 물금',f3b:'양산 · 부산 · 김해',f3s:'시공 가능 지역 · 전체 리모델링 중심',f4b:'1년',f4s:'시공 후 무상 A/S',
  hPhone:'평일 오전 10시 ~ 오후 5시',hVisit:'예약 후 진행합니다',kakao:'sikgoons',region:'양산 · 부산 · 김해 (전체 리모델링 중심)'};
 function pick(kind,pref){var p=P[pref];if(p&&!p.hidden&&p[kind]&&p[kind].length)return p[kind][0];for(var i=0;i<ORDER.length;i++){var q=P[ORDER[i]];if(q&&q[kind]&&q[kind].length)return q[kind][0]}var d=DEF.P[pref];return d[kind][0]}
-var IMGV={};['sc036','sc038','scO075','scO084','scO002','scO005','scO001','scO060','scO074','scO008','scO010','scO076','scO088','scO119','scO015','scO019','scO127','scO034','scO037','scO051','scO062','scO063','scO065','scO111'].forEach(function(k){IMGV[k]='?v=2'});
+var IMGV={};['d6026','d6027','d8041','hd036','hd037','hd040','sc036','sc038','scO075','scO084','scO002','scO005','scO001','scO060','scO074','scO008','scO010','scO076','scO088','scO119','scO015','scO019','scO127','scO034','scO037','scO051','scO062','scO063','scO065','scO111'].forEach(function(k){IMGV[k]='?v=2'});
 function U(k){return UP[k]||(IMG+k+'.jpg'+(IMGV[k]||''))}
 function tx(k){return (TX[k]!=null&&TX[k]!=='')?TX[k]:TXD[k]}
 function txh(k){return esc(tx(k)).replace(/\n/g,'<br>')}
