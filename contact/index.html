@@ -372,6 +372,13 @@ html.cwait #app{visibility:hidden}
 .fab{position:fixed;right:16px;bottom:16px;z-index:50;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:rgba(28,26,24,.88);color:#F2F0EB;font-family:'Noto Serif KR',serif;font-size:14px;letter-spacing:.06em;transition:background .3s}
 .fab:hover{background:#1C1A18;color:#fff}
 @media(max-width:700px){.fab{display:none}}
+.faq{max-width:860px;border-top:1px solid rgba(128,128,128,.35)}
+.faq details{border-bottom:1px solid rgba(128,128,128,.35)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:14px 0;font-size:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:22px;font-weight:300;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;max-width:720px;line-height:1.9;opacity:.75;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -487,7 +494,9 @@ function wireReviews(root){var sec=root.querySelector('#tReviews');if(!sec||!sec
     b.addEventListener('click',function(){var o=c.classList.toggle('open');b.textContent=o?'접기':'더 보기';b.setAttribute('aria-expanded',o?'true':'false')})});
   apply('all');}
 function detailsStrip(){var ks=['d6085','sc024','hj034','np035','by061','d8053','hd046','sc008','d6091'].filter(function(k){return DIM[k]});return '<p class="strip-hint">스크롤로 넘겨 보기 → · 사진을 누르면 크게 볼 수 있어요</p><div class="strip" data-hs data-zoom>'+ks.map(function(k){return im(k,'디테일')}).join('')+'</div>'}
-function aboutBody(){return '<section class="wrap sec"><div class="eyebrow">About</div><p class="big-line" id="tAbout" style="margin-top:18px">'+txh('aboutBig')+'</p><p style="max-width:680px;margin-top:28px;opacity:.75">'+txh('aboutBody')+'</p><div class="ceo" id="tCeo"><b>'+txh('ceoName')+'</b><ul>'+tx('ceo').split('\n').filter(function(s){return s.trim()}).map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div></section><section class="wrap sec">'+facts()+'</section>'+reviews()+'<section class="wrap sec"><div class="eyebrow">Process</div><h2 class="h2">진행 절차</h2>'+steps()+'</section>'}
+var FAQ=[["식군스인테리어는 어느 지역에서 시공하나요?", "경상남도 양산시, 부산광역시, 경상남도 김해시의 아파트를 시공합니다. 아파트 전체 리모델링이 중심입니다."], ["상담은 어떻게 신청하나요?", "전화 010-3832-5038(평일 오전 10시~오후 5시), 카카오톡 ID sikgoons, 또는 홈페이지 상담 신청 페이지(sikgoons.kr/contact)로 신청하실 수 있습니다. 사무실 방문 상담은 예약 후 진행합니다."], ["시공 후 A/S는 얼마나 해 주나요?", "시공 후 1년간 무상 A/S를 해 드립니다."], ["인테리어는 어떤 순서로 진행되나요?", "상담 → 실측·설계 → 디자인·견적 → 계약·시공 → 입주·A/S 순서로 진행합니다. 시공 중에는 공정표를 공유하고 현장 진행 상황을 그때그때 알려 드립니다."], ["사무실은 어디에 있나요?", "경상남도 양산시 물금읍 서들5길 20-1 다율빌딩 1층에 있습니다. 2019년 양산 물금에서 개업했습니다."], ["이전 시공 사례를 볼 수 있나요?", "홈페이지 시공 사례(sikgoons.kr/works) 메뉴에서 단지별 사진과 공사 전후 비교를 보실 수 있고, 네이버 블로그(blog.naver.com/ff9302)에 2026년 11월 기준 98곳의 시공 기록이 있습니다."]];
+function faq(){return '<section class="wrap sec" id="faq"><div class="eyebrow">FAQ</div><h2 class="h2">자주 묻는 질문</h2><div class="faq">'+FAQ.map(function(q){return '<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'}).join('')+'</div></section>'}
+function aboutBody(){return '<section class="wrap sec"><div class="eyebrow">About</div><p class="big-line" id="tAbout" style="margin-top:18px">'+txh('aboutBig')+'</p><p style="max-width:680px;margin-top:28px;opacity:.75">'+txh('aboutBody')+'</p><div class="ceo" id="tCeo"><b>'+txh('ceoName')+'</b><ul>'+tx('ceo').split('\n').filter(function(s){return s.trim()}).map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div></section><section class="wrap sec">'+facts()+'</section>'+reviews()+'<section class="wrap sec"><div class="eyebrow">Process</div><h2 class="h2">진행 절차</h2>'+steps()+'</section>'+faq()}
 
 var V={};
 /* ---------- A ---------- */
