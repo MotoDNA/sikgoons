@@ -377,7 +377,7 @@ var MENU=[
   ['pw','비밀번호 설정','관리자 비밀번호 바꾸기',0,0,'Password']
 ];
 /* 제작사 수정요청 접수 화면 (고객 전용 주소, 들어갈 때 비밀번호 필요) */
-var REQ_URL='https://motodna.github.io/onemill-request/?c=cbe739d89d18342a';
+
 
 /* ---------- 값 읽기 ---------- */
 function txv(k){return (DRAFT.tx&&DRAFT.tx[k]!=null)?DRAFT.tx[k]:DEF.tx[k].d;}
@@ -689,6 +689,7 @@ function workEdit(b,id){
 
 
 var REQ_URL='https://motodna.github.io/onemill-request/?c=cef08e4a8ab61476';
+var _reqPwP=null;function reqPwGet(){if(!_reqPwP)_reqPwP=api({action:'reqpw'}).then(function(j){var v=(j&&j.ok&&j.pw)||'';if(!v)_reqPwP=null;return v;}).catch(function(){_reqPwP=null;return '';});return _reqPwP;}
 V.request=function(b){
   var REQ_ORIGIN='https://motodna.github.io',REQ_C=(REQ_URL.match(/[?&]c=([^&#]+)/)||[])[1]||'';
   b.innerHTML='<div class="card"><h3>제작사에 수정 요청하기</h3><p class="hint">글·사진·현장 목록·후기·상담 안내 문구처럼 이 관리자 페이지에서 직접 고칠 수 있는 것은 바로 고치시면 됩니다. '+
@@ -698,8 +699,8 @@ V.request=function(b){
    '<div class="card" style="padding:0;overflow:hidden"><iframe id="reqFrame" src="'+REQ_URL+'" title="수정 요청 접수 화면" style="display:block;width:100%;height:860px;border:0"></iframe></div>';
   // 서버에서 접수 비밀번호를 받아(관리자 로그인 상태에서만) 접수 화면이 "준비됨"을 알리면 건네준다
   var reqPw=null,fr=b.querySelector('#reqFrame'),wins=[];
-  function hand(w){if(reqPw&&w){try{w.postMessage({type:'onemill-pw',c:REQ_C,pw:reqPw},REQ_ORIGIN);}catch(e){}}}
-  if(!PRACTICE){api({action:'reqpw'}).then(function(j){if(j&&j.ok&&j.pw){reqPw=j.pw;hand(fr.contentWindow);wins.forEach(hand);}}).catch(function(){});}
+  function hand(w){if(reqPw!==null&&w){try{w.postMessage({type:'onemill-pw',c:REQ_C,pw:reqPw,none:!reqPw},REQ_ORIGIN);}catch(e){}}}
+  if(!PRACTICE){reqPwGet().then(function(v){reqPw=v;hand(fr.contentWindow);wins.forEach(hand);});}else{reqPw='';}
   if(window._reqMsg)window.removeEventListener('message',window._reqMsg);
   window._reqMsg=function(e){if(e.origin!==REQ_ORIGIN||!e.data||e.data.type!=='onemill-ready')return;if(wins.indexOf(e.source)<0)wins.push(e.source);hand(e.source);};
   window.addEventListener('message',window._reqMsg);
@@ -855,7 +856,7 @@ function segV(){$('#vseg').style.display='none';$('#vseg').innerHTML=['bw'].map(
 function start(){
   if(PRACTICE){SAVED=lsGet(KEY)||{};LOADED=true;}
   else{SAVED={};$('#body').innerHTML='<div class="empty">홈페이지 내용을 불러오는 중…</div>';
-    apiGet().then(function(c){delete c.updated;SAVED=c;DRAFT=clone(SAVED);LOADED=true;try{draw();}catch(e){showErr(['화면을 그리는 중 문제가 생겼어요. 새로 고침(Ctrl+Shift+R) 해 주세요.']);}preview(true);})
+    apiGet().then(function(c){delete c.updated;SAVED=c;DRAFT=clone(SAVED);LOADED=true;try{reqPwGet();}catch(e){}try{draw();}catch(e){showErr(['화면을 그리는 중 문제가 생겼어요. 새로 고침(Ctrl+Shift+R) 해 주세요.']);}preview(true);})
      .catch(function(){showErr(['홈페이지 내용을 불러오지 못했어요. 인터넷 연결을 확인하고 새로 고침해 주세요. (불러오기 전에는 저장할 수 없어요)']);});
     loadInbox();loadHist().then(function(){if(VIEW==='home'&&LOADED)draw();});}
   DRAFT=clone(SAVED);
