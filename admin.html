@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<!-- frame-guard --><style id="fg">html{display:none}</style><script>if(self===top){var g=document.getElementById("fg");g.parentNode.removeChild(g);}else{top.location=self.location;}</script><meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -460,7 +461,7 @@ function msRows(ms,r){
   rows.forEach(function(x){
     var u=x[1].match(/https:\/\/drive\.google\.com\/\S+/);
     if(u){var n=(x[0].match(/(\d+)개/)||[])[1];h+='<dt>도면·참고 파일</dt><dd><a class="att" href="'+esc(u[0])+'" target="_blank" rel="noopener">파일 열기'+(n?' ('+n+'개)':'')+' ↗</a></dd>';}
-    else h+=r(x[0].replace(/\s*\d+개$/,''),x[1]);
+    else h+=r(esc(x[0].replace(/\s*\d+개$/,'')),x[1]);
   });
   return h;
 }
