@@ -20,5 +20,5 @@ jobs:
         run: |
           git config user.name "sikgoons-blog-bot"
           git config user.email "hello@dnalabs.kr"
-          git add blog sitemap.xml scripts/lastmod.json
+          git add blog sitemap.xml
           git diff --cached --quiet || (git commit -m "블로그 글 자동 반영" && git push)

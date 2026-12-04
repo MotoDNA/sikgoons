@@ -211,24 +211,6 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .gi .th{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#EEE}
 .gc{display:flex;align-items:center;gap:4px;padding:6px}.gc span{font-size:12px;color:#6B6358;margin-right:auto;padding-left:4px}
 .gc .btn.sm{min-height:34px;padding:0 9px}
-/* 조명 켜짐/꺼짐 사진 짝 */
-.lrow{display:flex;gap:10px;align-items:stretch;background:#FBFAF7;border:1px solid #E2DDD5;border-radius:10px;padding:10px;margin-bottom:10px}
-.lrow .no{flex:0 0 auto;width:24px;font-size:13px;color:#6B6358;padding-top:4px}
-.lpair{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;min-width:0}
-.lfig{margin:0;min-width:0}.lfig img,.lbox{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:#EEE}
-.lfig figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;font-size:12px;color:#6B6358}
-.lfig figcaption .btn.sm{min-height:30px;padding:0 8px;font-size:12px}
-.lfig.on img{box-shadow:0 0 0 2px #F1C55E}
-.lctl{display:flex;flex-direction:column;gap:6px;justify-content:center}
-.lnew{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lslot{min-width:0}
-.lbox{display:flex;align-items:center;justify-content:center;border:1px dashed #C9C2B6;color:#8A8177;font-size:13px;overflow:hidden}.lbox img{width:100%;height:100%;object-fit:cover;border-radius:0}
-.lslot .btn{margin-top:8px}
-.bnew{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
-.blab{width:100%;margin:0 0 8px;padding:8px 10px;border:1px solid #D8D1C5;border-radius:8px;background:#fff}
-.lfig.after img{box-shadow:0 0 0 2px #7FB2E5}
-.lwk{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #EEE9E0}.lwk:first-child{border-top:0}
-.lwk .th2{display:flex;gap:4px;flex:1;min-width:0;flex-wrap:wrap}.lwk .th2 img{width:64px;height:44px;object-fit:cover;border-radius:5px;background:#EEE}
-@media(max-width:640px){.lrow{flex-wrap:wrap}.lctl{flex-direction:row;width:100%}.lnew{grid-template-columns:1fr}}
 .wrow{display:flex;align-items:center;gap:12px}.wrow.off{opacity:.55}
 .wt{width:64px;height:64px;object-fit:cover;border-radius:6px;flex:0 0 auto;background:#EEE}
 .wn{flex:1;min-width:0}.wn b{font-weight:500}.wn span{font-size:13px;color:#6B6358}
@@ -260,6 +242,14 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .reqbtn[aria-current=page]{background:#F1E3C4;border-color:#F1E3C4}
 .reqbtn:focus-visible{outline:2px solid #F1E3C4;outline-offset:2px}
 @media (max-width:720px){.reqwrap{padding:8px 8px 8px 0;display:flex;align-items:center}.reqbtn{min-height:38px;padding:0 14px;font-size:13px;white-space:nowrap}}
+.seg{gap:6px;margin:4px 0 14px}
+.ltg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.lti{border:1px solid #E4DED5;border-radius:10px;padding:12px;margin-top:10px}
+.ltg .lti{margin-top:0}
+.lti .pl{font-weight:500;margin-bottom:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pmid{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#EEE}
+.pmid.empty{display:grid;place-items:center;color:#8A8277;font-size:13px;border:1px dashed #CFC7BB;background:#F7F4EF}
 </style>
 </head>
 <body>
@@ -517,12 +507,12 @@ function readPhoto(file,cb){
       while(cw/2>=W){var t=document.createElement('canvas');t.width=Math.round(cw/2);t.height=Math.round(ch/2);var tx=t.getContext('2d');tx.imageSmoothingQuality='high';tx.drawImage(src,0,0,t.width,t.height);src=t;cw=t.width;ch=t.height;}
       var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.imageSmoothingQuality='high';x.fillStyle='#FFF';x.fillRect(0,0,W,H);x.drawImage(src,0,0,W,H);return c.toDataURL('image/jpeg',q);}
     URL.revokeObjectURL(url);
-    if(PRACTICE){var d0=shrink(1600,.85);DRAFT.up=DRAFT.up||{};DRAFT.dim=DRAFT.dim||{};DRAFT.up[key]=d0;DRAFT.dim[key]=[1000,Math.round(ratio*1000)];cb(key);return;}
+    if(PRACTICE){var d0=shrink(1600,.85);DRAFT.up=DRAFT.up||{};DRAFT.dim=DRAFT.dim||{};DRAFT.up[key]=d0;DRAFT.dim[key]=ratio;cb(key);return;}
     function send(b64,mime,label){
       toast('사진을 올리는 중이에요… ('+label+')');
       api({action:'upload',name:(file.name||key).replace(/\.[^.]+$/,'')+(mime==='image/jpeg'?'.jpg':mime==='image/png'?'.png':'.webp'),mime:mime,data:b64},2).then(function(j){
         if(!j.ok){toast(j.error||'사진을 올리지 못했어요.');return;}
-        DRAFT.up=DRAFT.up||{};DRAFT.dim=DRAFT.dim||{};DRAFT.up[key]='https://drive.google.com/thumbnail?id='+j.id+'&sz=w2000';DRAFT.dim[key]=[1000,Math.round(ratio*1000)];cb(key);
+        DRAFT.up=DRAFT.up||{};DRAFT.dim=DRAFT.dim||{};DRAFT.up[key]='https://drive.google.com/thumbnail?id='+j.id+'&sz=w2000';DRAFT.dim[key]=ratio;cb(key);
       }).catch(function(){toast('인터넷 연결이 불안정해서 사진을 올리지 못했어요.');});}
     if(OK&&file.size<=RAW_MAX){var r=new FileReader();r.onload=function(){send(String(r.result).split(',')[1],file.type,'원본 그대로');};r.readAsDataURL(file);return;}
     var du=shrink(6000,.95);if(du.length*.75>RAW_MAX)du=shrink(5000,.93);if(du.length*.75>RAW_MAX)du=shrink(4000,.92);
@@ -537,10 +527,10 @@ var V={};
 V.home=function(b){
   var inbox=inb(),nd=inbox.filter(function(x){return !x.done;}).length,hist=PRACTICE?(lsGet(HIST)||[]):HISTS.map(function(h){return {at:h.time,note:h.note};});
   b.innerHTML='<div class="stats"><div class="stat"><b>'+works().length+'</b><span>시공 사례 현장</span></div><div class="stat"><b>'+nd+'</b><span>처리 안 한 상담 신청</span></div><div class="stat"><b>'+Object.keys(SAVED.tx||{}).length+'</b><span>바꾼 문구</span></div><div class="stat"><b>'+hist.length+'</b><span>저장 기록</span></div></div>'+
-  '<div class="card" style="margin-top:16px"><h3>자주 하는 일</h3><div class="row" style="margin-top:10px"><a class="btn" href="#works">새 현장 올리기</a><a class="btn" href="#reviews">후기 넣기</a><a class="btn" href="#contact">받은 상담 확인</a><a class="btn" href="#hero">첫 화면 사진 바꾸기</a><a class="btn" href="#lights">조명 사진 바꾸기</a><a class="btn" href="#ba">공사 전·후 사진 바꾸기</a></div></div>'+
+  '<div class="card" style="margin-top:16px"><h3>자주 하는 일</h3><div class="row" style="margin-top:10px"><a class="btn" href="#works">새 현장 올리기</a><a class="btn" href="#reviews">후기 넣기</a><a class="btn" href="#contact">받은 상담 확인</a><a class="btn" href="#hero">첫 화면 사진 바꾸기</a></div></div>'+
   '<div class="card"><h3>저장 기록</h3><p class="hint">저장할 때마다 바로 전 상태를 남겨 둡니다. 잘못 고쳤다면 원하는 때로 되돌릴 수 있어요.</p>'+
   (hist.length?hist.map(function(h,i){return '<div class="hist"><span>'+new Date(h.at).toLocaleString('ko-KR')+' 저장 바로 전</span><button class="btn sm" type="button" data-rs="'+i+'">이 때로 되돌리기</button></div>';}).join(''):'<div class="empty">아직 저장 기록이 없어요.</div>')+'</div>'+
-  '<div class="card"><h3>여기서 고칠 수 없는 것</h3><p class="hint" style="margin:0">색·글꼴·배치, 메뉴 구성, 전화번호·주소는 제작사(디엔에이랩스)에 요청해 주세요. 블로그 글은 네이버 블로그에 올리면 홈페이지에 저절로 나타나요.</p></div>';
+  '<div class="card"><h3>여기서 고칠 수 없는 것</h3><p class="hint" style="margin:0">색·글꼴·배치, 메뉴 구성, 현장 상세의 조명 켜짐/꺼짐 사진 짝, 공사 전후 비교 사진, 전화번호·주소는 제작사(디엔에이랩스)에 요청해 주세요. 블로그 글은 네이버 블로그에 올리면 홈페이지에 저절로 나타나요.</p></div>';
   b.querySelectorAll('[data-rs]').forEach(function(x){x.addEventListener('click',function(){
     if(!confirm('이 때의 내용으로 되돌리고 저장할까요? 지금 내용은 저장 기록에 남습니다.'))return;
     if(!PRACTICE){api({action:'restore',time:hist[+x.dataset.rs].at}).then(function(j){if(!j.ok){showErr([j.error||'되돌리지 못했어요.']);return;}
@@ -561,8 +551,6 @@ MENU=[
   ['about','소개','회사 소개 · 대표 디자이너 · 숫자 4칸',0,0,'About'],
   ['reviews','고객 후기','메인과 소개 페이지에 나오는 후기',1],
   ['works','시공 사례','현장 목록 · 현장별 글과 사진',0,0,'Works'],
-  ['lights','조명 사진','조명 켜짐·꺼짐 사진 짝 모아보기',0,0,'Lights'],
-  ['ba','공사 전·후 사진','Before / After 비교 사진 모아보기',0,0,'Before/After'],
   ['contact','상담','상담 안내 문구 · 받은 상담',0,0,'Contact'],
   ['alert','상담 알림','상담이 들어오면 카톡을 받을 번호',1],
   ['blog','블로그','네이버 블로그 글이 자동으로 올라와요',0,0,'Blog'],
@@ -602,104 +590,6 @@ function thumb(k,cls){return '<img class="'+(cls||'th')+'" src="'+esc(img(k))+'"
 function pickPhotos(multi,cb){var i=document.createElement('input');i.type='file';i.accept='image/*';if(multi)i.multiple=true;
   i.addEventListener('change',function(){var fs=[].slice.call(i.files||[]);if(!fs.length)return;var n=0;
     (function next(){if(n>=fs.length)return;readPhoto(fs[n++],function(k){cb(k);next();});})();});i.click();}
-
-/* ---------- 조명 켜짐/꺼짐 사진 짝 ---------- */
-var LNEW=[null,null],LNEW_ID='',LT_NM=['조명 꺼짐','조명 켜짐'],LT_MAX=12;
-function dimR(k){var d=(DRAFT.dim&&DRAFT.dim[k])||(SAVED.dim&&SAVED.dim[k])||(DEF.DIM&&DEF.DIM[k]);if(!d)return null;if(typeof d==='number')return d;return d[0]?d[1]/d[0]:null;}
-function ltMis(a,b){var x=dimR(a),y=dimR(b);return !!(x&&y&&Math.abs(x-y)/y>.03);}
-var LT_ASK='두 사진의 가로세로 비율이 달라요. 같은 자리에서 같은 구도로 찍은 사진이 아니면 마우스를 올릴 때 어긋나 보일 수 있어요. 그래도 넣을까요?';
-function ltList(w){return Array.isArray(w.light)?w.light:[];}
-function ltOwn(w){if(!Array.isArray(w.light))w.light=[];return w.light;}
-function ltHTML(w){
-  if(LNEW_ID!==w.id){LNEW=[null,null];LNEW_ID=w.id;}
-  var L=ltList(w);
-  return '<div class="card" id="ltCard"><h3>조명 사진 · 켜짐/꺼짐 짝 ('+L.length+'쌍)</h3>'+
-  '<p class="hint">같은 자리에서 같은 구도로 찍은 <b>조명 끈 사진</b>과 <b>조명 켠 사진</b>을 한 쌍으로 넣어요. 홈페이지에서 전구 버튼을 누르거나 마우스를 올리면 조명이 켜집니다. 1번 쌍은 메인 페이지의 조명 사진으로도 쓰일 수 있어요.</p>'+
-  (L.length?'<div>'+L.map(function(p,i){return '<div class="lrow"><span class="no">'+(i+1)+'</span><div class="lpair">'+[0,1].map(function(j){return '<figure class="lfig'+(j?' on':'')+'"><img src="'+esc(img(p[j]))+'" alt="'+(i+1)+'번 '+LT_NM[j]+' 사진" loading="lazy"><figcaption><span>'+LT_NM[j]+'</span><button class="btn sm" type="button" data-lch="'+i+','+j+'">바꾸기</button></figcaption></figure>';}).join('')+'</div>'+
-    '<div class="lctl"><button class="btn sm" type="button" data-lmv="-1" data-li="'+i+'" aria-label="'+(i+1)+'번 위로" '+(i?'':'disabled')+'>▲</button><button class="btn sm" type="button" data-lmv="1" data-li="'+i+'" aria-label="'+(i+1)+'번 아래로" '+(i<L.length-1?'':'disabled')+'>▼</button><button class="btn sm del" type="button" data-lrm="'+i+'">삭제</button></div></div>';}).join('')+'</div>'
-   :'<div class="empty">아직 조명 사진이 없어요. 아래에서 첫 쌍을 올려 주세요.</div>')+
-  '<h3 style="margin:18px 0 6px;font-size:15px">새 쌍 올리기</h3><p class="hint">두 장을 모두 고른 뒤 「이 쌍 넣기」를 눌러 주세요. 가로 사진(3:2)이 가장 잘 맞습니다.</p>'+
-  '<div class="lnew">'+[0,1].map(function(j){return '<div class="lslot"><div class="lbox">'+(LNEW[j]?'<img src="'+esc(img(LNEW[j]))+'" alt="">':'<span>'+LT_NM[j]+'</span>')+'</div><button class="btn sm" type="button" data-ln="'+j+'">'+LT_NM[j]+' 사진 고르기</button></div>';}).join('')+'</div>'+
-  '<div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="lnAdd" '+(LNEW[0]&&LNEW[1]?'':'disabled')+'>이 쌍 넣기</button>'+
-  (DEF.P[w.id]&&JSON.stringify(ltList(w))!==JSON.stringify(DEF.P[w.id].light||[])?'<button class="btn link" type="button" id="ltDef">처음 조명 사진으로</button>':'')+'</div></div>';
-}
-function ltWire(b,w){
-  function back(msg){changed();draw();where(w.id,'.lights');if(msg)toast(msg);}
-  b.querySelectorAll('[data-lch]').forEach(function(x){x.addEventListener('click',function(){var t=x.dataset.lch.split(',').map(Number);
-    pickPhotos(false,function(k){var L=ltOwn(w),p=(L[t[0]]||[]).slice();if(!p.length)return;var o=p[1-t[1]];
-      if(o&&ltMis(k,o)&&!confirm(LT_ASK))return;p[t[1]]=k;L[t[0]]=p;back((t[0]+1)+'번 '+LT_NM[t[1]]+' 사진을 바꿨어요. 저장하기를 눌러야 홈페이지에 반영됩니다.');});});});
-  b.querySelectorAll('[data-lmv]').forEach(function(x){x.addEventListener('click',function(){var L=ltOwn(w),i=+x.dataset.li,j=i+(+x.dataset.lmv);if(j<0||j>=L.length)return;var t=L[i];L[i]=L[j];L[j]=t;back('순서를 바꿨어요. 저장하기를 눌러야 반영됩니다.');});});
-  b.querySelectorAll('[data-lrm]').forEach(function(x){x.addEventListener('click',function(){var i=+x.dataset.lrm;if(!confirm((i+1)+'번 조명 사진 쌍을 지울까요? (저장하기 전에는 「되돌리기」로 취소할 수 있어요)'))return;ltOwn(w).splice(i,1);back();});});
-  b.querySelectorAll('[data-ln]').forEach(function(x){x.addEventListener('click',function(){var j=+x.dataset.ln;pickPhotos(false,function(k){LNEW[j]=k;LNEW_ID=w.id;draw();where(w.id,'.lights');});});});
-  var add=b.querySelector('#lnAdd');if(add)add.addEventListener('click',function(){
-    if(!LNEW[0]||!LNEW[1]){toast('조명 끈 사진과 켠 사진을 모두 골라 주세요.');return;}
-    var L=ltOwn(w);if(L.length>=LT_MAX){toast('한 현장에 최대 '+LT_MAX+'쌍까지 넣을 수 있어요.');return;}
-    if(ltMis(LNEW[0],LNEW[1])&&!confirm(LT_ASK))return;
-    L.push([LNEW[0],LNEW[1]]);LNEW=[null,null];back(L.length+'번째 쌍으로 넣었어요. 저장하기를 눌러야 홈페이지에 나타납니다.');});
-  var d=b.querySelector('#ltDef');if(d)d.addEventListener('click',function(){if(!confirm('이 현장의 조명 사진을 처음 상태로 되돌릴까요?'))return;w.light=clone(DEF.P[w.id].light||[]);LNEW=[null,null];back();});
-}
-
-/* ---------- 공사 전/후 비교 사진 (before / after) ---------- */
-var BNEW=[null,null,''],BNEW_ID='',BA_NM=['공사 전','공사 후'],BA_MAX=6;
-function baList(w){return Array.isArray(w.ba)?w.ba:[];}
-function baOwn(w){if(!Array.isArray(w.ba))w.ba=[];return w.ba;}
-function baHTML(w){
-  if(BNEW_ID!==w.id){BNEW=[null,null,''];BNEW_ID=w.id;}
-  var L=baList(w);
-  return '<div class="card" id="baCard"><h3>공사 전 · 후 비교 사진 ('+L.length+'쌍)</h3>'+
-  '<p class="hint">같은 자리에서 찍은 <b>공사 전 사진</b>과 <b>공사 후 사진</b>을 한 쌍으로 넣어요. 홈페이지에서 가운데 막대를 좌우로 밀어 비교합니다. 이름(예: 거실 · 주방)은 사진 위에 나와요. 메인 페이지에도 쓰일 수 있어요.</p>'+
-  (L.length?'<div>'+L.map(function(p,i){return '<div class="lrow"><span class="no">'+(i+1)+'</span><div style="flex:1;min-width:0"><input class="blab" type="text" data-bl="'+i+'" value="'+esc(p[2]||'')+'" placeholder="이름 (예: 거실 · 주방)" aria-label="'+(i+1)+'번 쌍 이름"><div class="lpair">'+[0,1].map(function(j){return '<figure class="lfig'+(j?' after':'')+'"><img src="'+esc(img(p[j]))+'" alt="'+(i+1)+'번 '+BA_NM[j]+' 사진" loading="lazy"><figcaption><span>'+BA_NM[j]+'</span><button class="btn sm" type="button" data-bch="'+i+','+j+'">바꾸기</button></figcaption></figure>';}).join('')+'</div></div>'+
-    '<div class="lctl"><button class="btn sm" type="button" data-bmv="-1" data-bi="'+i+'" aria-label="'+(i+1)+'번 위로" '+(i?'':'disabled')+'>▲</button><button class="btn sm" type="button" data-bmv="1" data-bi="'+i+'" aria-label="'+(i+1)+'번 아래로" '+(i<L.length-1?'':'disabled')+'>▼</button><button class="btn sm del" type="button" data-brm="'+i+'">삭제</button></div></div>';}).join('')+'</div>'
-   :'<div class="empty">아직 전·후 사진이 없어요. 아래에서 첫 쌍을 올려 주세요.</div>')+
-  '<h3 style="margin:18px 0 6px;font-size:15px">새 쌍 올리기</h3><p class="hint">이름을 적고 두 장을 모두 고른 뒤 「이 쌍 넣기」를 눌러 주세요. 같은 구도로 찍은 사진이어야 자연스럽게 겹쳐 보여요.</p>'+
-  '<input class="blab" type="text" id="bnLab" value="'+esc(BNEW[2])+'" placeholder="이름 (예: 거실 · 주방)" aria-label="새 쌍 이름">'+
-  '<div class="bnew">'+[0,1].map(function(j){return '<div class="lslot"><div class="lbox">'+(BNEW[j]?'<img src="'+esc(img(BNEW[j]))+'" alt="">':'<span>'+BA_NM[j]+'</span>')+'</div><button class="btn sm" type="button" data-bn="'+j+'">'+BA_NM[j]+' 사진 고르기</button></div>';}).join('')+'</div>'+
-  '<div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="bnAdd" '+(BNEW[0]&&BNEW[1]?'':'disabled')+'>이 쌍 넣기</button>'+
-  (DEF.P[w.id]&&JSON.stringify(baList(w))!==JSON.stringify(DEF.P[w.id].ba||[])?'<button class="btn link" type="button" id="baDef">처음 전·후 사진으로</button>':'')+'</div></div>';
-}
-function baWire(b,w){
-  function back(msg){changed();draw();where(w.id,'.bas');if(msg)toast(msg);}
-  b.querySelectorAll('[data-bl]').forEach(function(x){x.addEventListener('focus',function(){where(w.id,'.bas');});x.addEventListener('input',function(){var L=baOwn(w),p=(L[+x.dataset.bl]||[]).slice();if(!p.length)return;p[2]=x.value;L[+x.dataset.bl]=p;changed();});});
-  b.querySelectorAll('[data-bch]').forEach(function(x){x.addEventListener('click',function(){var t=x.dataset.bch.split(',').map(Number);
-    pickPhotos(false,function(k){var L=baOwn(w),p=(L[t[0]]||[]).slice();if(!p.length)return;var o=p[1-t[1]];
-      if(o&&ltMis(k,o)&&!confirm(LT_ASK))return;p[t[1]]=k;L[t[0]]=p;back((t[0]+1)+'번 '+BA_NM[t[1]]+' 사진을 바꿨어요. 저장하기를 눌러야 홈페이지에 반영됩니다.');});});});
-  b.querySelectorAll('[data-bmv]').forEach(function(x){x.addEventListener('click',function(){var L=baOwn(w),i=+x.dataset.bi,j=i+(+x.dataset.bmv);if(j<0||j>=L.length)return;var t=L[i];L[i]=L[j];L[j]=t;back('순서를 바꿨어요. 저장하기를 눌러야 반영됩니다.');});});
-  b.querySelectorAll('[data-brm]').forEach(function(x){x.addEventListener('click',function(){var i=+x.dataset.brm;if(!confirm((i+1)+'번 전·후 사진 쌍을 지울까요? (저장하기 전에는 「되돌리기」로 취소할 수 있어요)'))return;baOwn(w).splice(i,1);back();});});
-  var lab=b.querySelector('#bnLab');if(lab)lab.addEventListener('input',function(){BNEW[2]=lab.value;});
-  b.querySelectorAll('[data-bn]').forEach(function(x){x.addEventListener('click',function(){var j=+x.dataset.bn;pickPhotos(false,function(k){BNEW[j]=k;BNEW_ID=w.id;draw();where(w.id,'.bas');});});});
-  var add=b.querySelector('#bnAdd');if(add)add.addEventListener('click',function(){
-    if(!BNEW[0]||!BNEW[1]){toast('공사 전 사진과 공사 후 사진을 모두 골라 주세요.');return;}
-    var L=baOwn(w);if(L.length>=BA_MAX){toast('한 현장에 최대 '+BA_MAX+'쌍까지 넣을 수 있어요.');return;}
-    if(ltMis(BNEW[0],BNEW[1])&&!confirm(LT_ASK))return;
-    L.push([BNEW[0],BNEW[1],String(BNEW[2]||'').trim()||'공간']);BNEW=[null,null,''];back(L.length+'번째 쌍으로 넣었어요. 저장하기를 눌러야 홈페이지에 나타납니다.');});
-  var d=b.querySelector('#baDef');if(d)d.addEventListener('click',function(){if(!confirm('이 현장의 전·후 사진을 처음 상태로 되돌릴까요?'))return;w.ba=clone(DEF.P[w.id].ba||[]);BNEW=[null,null,''];back();});
-}
-V.ba=function(b){
-  var W=works(),MAINS=[['hd','메인 Before / After 1번'],['d8','메인 Before / After 2번'],['np','메인 조명과 변화']],uses={};
-  MAINS.forEach(function(m){(uses[m[0]]=uses[m[0]]||[]).push(m[1]);});
-  b.innerHTML=chips([['메인 Before / After','home','.bas'],['메인 조명과 변화','home','.bas']])+
-  '<div class="card"><h3>현장별 공사 전·후 사진</h3><p class="hint">공사 전 사진과 공사 후 사진이 한 쌍으로 비교되는 사진입니다. 「전·후 사진 수정」을 누르면 그 현장의 쌍을 바꾸거나 새로 올릴 수 있어요. 각 현장의 <b>1번 쌍</b>이 메인 페이지에 쓰일 수 있어요(아래 표시).</p>'+
-  W.map(function(w){var L=baList(w),u=uses[w.id];return '<div class="lwk"><div class="wn"><b>'+esc(w.name||'(현장명 없음)')+'</b> <span>'+L.length+'쌍</span>'+(w.hidden?' <span class="tag">숨김</span>':'')+(u&&!w.hidden?'<br><span style="color:#B45A08">메인: '+esc(u.join(' · '))+'</span>':'')+
-    '<div class="th2" style="margin-top:6px">'+(L.length?L.map(function(p){return '<img src="'+esc(img(p[0]))+'" alt=""><img src="'+esc(img(p[1]))+'" alt="" style="box-shadow:0 0 0 2px #7FB2E5">';}).join(''):'<span style="font-size:13px;color:#A39A8E">전·후 사진 없음</span>')+'</div></div>'+
-    '<button class="btn sm pri" type="button" data-bw="'+esc(w.id)+'">전·후 사진 수정</button></div>';}).join('')+'</div>';
-  wireChips(b);
-  b.querySelectorAll('[data-bw]').forEach(function(x){x.addEventListener('click',function(){GOEDIT=x.dataset.bw;location.hash='#works';});});
-  where('home','.bas');
-};
-
-/* ---------- 조명 사진 모아보기 ---------- */
-V.lights=function(b){
-  var W=works(),MAINS=[['sc','첫 화면 큰 사진'],['d6','Lighting 1칸'],['sc','Lighting 2칸'],['hd','Lighting 3칸'],['un','조명과 변화']];
-  var uses={};MAINS.forEach(function(m){(uses[m[0]]=uses[m[0]]||[]).push(m[1]);});
-  b.innerHTML=chips([['메인 Lighting 구역','home','.h-lights'],['메인 조명과 변화','home','.bas']])+
-  '<div class="card"><h3>현장별 조명 사진</h3><p class="hint">조명 끈 사진과 켠 사진이 한 쌍으로 움직이는 사진입니다. 현장 이름 옆 「조명 사진 수정」을 누르면 그 현장의 쌍을 바꾸거나 새로 올릴 수 있어요. 각 현장의 <b>1번 쌍</b>이 메인 페이지에 쓰일 수 있어요(아래 표시).</p>'+
-  W.map(function(w){var L=ltList(w),u=uses[w.id];return '<div class="lwk"><div class="wn"><b>'+esc(w.name||'(현장명 없음)')+'</b> <span>'+L.length+'쌍</span>'+(w.hidden?' <span class="tag">숨김</span>':'')+(u&&!w.hidden?'<br><span style="color:#B45A08">메인: '+esc(u.join(' · '))+'</span>':'')+
-    '<div class="th2" style="margin-top:6px">'+(L.length?L.map(function(p){return '<img src="'+esc(img(p[0]))+'" alt=""><img src="'+esc(img(p[1]))+'" alt="" style="box-shadow:0 0 0 2px #F1C55E">';}).join(''):'<span style="font-size:13px;color:#A39A8E">조명 사진 없음</span>')+'</div></div>'+
-    '<button class="btn sm pri" type="button" data-lw="'+esc(w.id)+'">조명 사진 수정</button></div>';}).join('')+'</div>';
-  wireChips(b);
-  b.querySelectorAll('[data-lw]').forEach(function(x){x.addEventListener('click',function(){GOEDIT=x.dataset.lw;location.hash='#works';});});
-  where('home','.h-lights');
-};
 
 /* ---------- 첫 화면 ---------- */
 V.hero=function(b){
@@ -743,6 +633,18 @@ function workEdit(b,id){
   var w=null,L=ownWorks();for(var i=0;i<L.length;i++)if(L[i].id===id)w=L[i];
   if(!w){EDIT=null;draw();return;}
   var pyN=String(w.py||'').replace(/[^0-9]/g,''),g=w.gallery||[];
+  if(!Array.isArray(w.light))w.light=[];if(!Array.isArray(w.ba))w.ba=[];
+  var LN=w.light.length?(w.light.length>3?6:3):0;
+  function sp(cur,attr,lbl){return '<div class="sp">'+(cur?thumb(cur,'pmid'):'<div class="pmid empty">'+lbl+'</div>')+'<div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" type="button" '+attr+'>'+(cur?'바꾸기':'사진 넣기')+'</button>'+(cur?'<button class="btn sm del" type="button" '+attr.replace('data-','data-x')+'>지우기</button>':'')+'</div></div>';}
+  function ltCard(){
+    var h='<div class="card" id="ltCard"><h3>조명 On &amp; Off (선택)</h3><p class="hint">상세 페이지 Light 칸에 나와요. 같은 자리에서 찍은 <b>조명 꺼진 사진</b>과 <b>조명 켜진 사진</b>을 한 쌍씩 넣어 주세요. 홈페이지에서 마우스를 올리면 불이 켜져요. 두 장이 다 들어간 칸만 홈페이지에 나와요.</p>'+
+     '<div class="row seg" role="radiogroup" aria-label="조명 칸 수">'+[[0,'사용 안 함'],[3,'3칸 (1줄)'],[6,'6칸 (2줄)']].map(function(o){return '<button type="button" class="btn sm'+(LN===o[0]?' pri':'')+'" role="radio" aria-checked="'+(LN===o[0])+'" data-ln="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div>';
+    if(LN){h+='<div class="ltg">'+w.light.map(function(pr,i){pr=pr||['',''];return '<div class="lti"><div class="pl">'+(i+1)+'번 칸</div><div class="pair">'+sp(pr[0],'data-lp="'+i+'" data-ls="0"','조명 꺼짐')+sp(pr[1],'data-lp="'+i+'" data-ls="1"','조명 켜짐')+'</div></div>';}).join('')+'</div>';}
+    return h+'</div>';}
+  function baCard(){
+    var h='<div class="card" id="baCard"><h3>Before / After (선택)</h3><p class="hint">상세 페이지 아래쪽에 공사 전·후를 막대로 밀어 비교하는 칸이에요. <b>같은 자리에서 찍은</b> 공사 전 사진과 공사 후 사진을 한 쌍씩 넣어 주세요. 쌍이 하나도 없으면 이 칸은 나오지 않아요(최대 6쌍).</p>';
+    h+=w.ba.map(function(b,i){return '<div class="lti"><div class="row" style="justify-content:space-between;gap:8px"><label class="sr" for="baL'+i+'">'+(i+1)+'번 공간 이름</label><input type="text" id="baL'+i+'" data-bal="'+i+'" placeholder="공간 이름 (예: 거실, 주방)" value="'+esc(b[2]||'')+'" style="max-width:260px"><div class="row" style="gap:6px"><button class="btn sm" type="button" data-bm="-1" data-i="'+i+'" aria-label="위로" '+(i?'':'disabled')+'>▲</button><button class="btn sm" type="button" data-bm="1" data-i="'+i+'" aria-label="아래로" '+(i<w.ba.length-1?'':'disabled')+'>▼</button><button class="btn sm del" type="button" data-bd="'+i+'">이 쌍 삭제</button></div></div><div class="pair" style="margin-top:10px">'+sp(b[0],'data-bp="'+i+'" data-bs="0"','공사 전')+sp(b[1],'data-bp="'+i+'" data-bs="1"','공사 후')+'</div></div>';}).join('');
+    return h+(w.ba.length<6?'<div class="row" style="margin-top:12px"><button class="btn" type="button" id="baAdd">+ Before / After 한 쌍 추가</button></div>':'')+'</div>';}
   function photoSlot(key,label,hint){return '<div class="pslot"><div class="pl">'+label+'</div>'+(w[key]?thumb(w[key],'pbig'):'<div class="pbig empty">사진 없음</div>')+'<p class="hint">'+hint+'</p><button class="btn sm" type="button" data-ph="'+key+'">'+(w[key]?'사진 바꾸기':'사진 넣기')+'</button></div>';}
   b.innerHTML='<div class="row" style="margin-bottom:12px"><button class="btn sm" type="button" id="wBack">← 현장 목록</button></div>'+
   chips([['이 현장 상세 페이지',w.id,''],['시공 사례 목록','works','']])+
@@ -758,7 +660,7 @@ function workEdit(b,id){
   '<div class="card"><h3>공간 둘러보기 사진 ('+g.length+'장)</h3><p class="hint">상세 페이지 가운데에 나오는 사진들이에요. 여러 장을 한 번에 골라 올릴 수 있어요.</p>'+
    '<div class="glist">'+g.map(function(k,i){return '<div class="gi">'+thumb(k)+'<div class="gc"><span>'+(i+1)+'</span><button class="btn sm" type="button" data-gm="-1" data-i="'+i+'" aria-label="앞으로" '+(i?'':'disabled')+'>◀</button><button class="btn sm" type="button" data-gm="1" data-i="'+i+'" aria-label="뒤로" '+(i<g.length-1?'':'disabled')+'>▶</button><button class="btn sm del" type="button" data-gr="'+i+'">빼기</button></div></div>';}).join('')+'</div>'+
    '<div class="row" style="margin-top:12px"><button class="btn" type="button" id="gAdd">+ 사진 추가</button></div></div>'+
-  ltHTML(w)+baHTML(w)+
+  ltCard()+baCard()+
   '<div class="card"><h3>이 현장 지우기</h3><p class="hint">홈페이지에서 잠깐 안 보이게만 하려면 목록에서 [숨기기]를 쓰세요. 지우면 이 현장의 글과 사진 목록이 사라져요(저장하기 전에는 되돌리기로 살릴 수 있어요).</p><button class="btn del" type="button" id="wDel">이 현장 지우기</button></div>';
   wireChips(b);
   b.querySelector('#wBack').addEventListener('click',function(){EDIT=null;draw();});
@@ -768,7 +670,19 @@ function workEdit(b,id){
   b.querySelectorAll('[data-gm]').forEach(function(x){x.addEventListener('click',function(){var G=w.gallery,i=+x.dataset.i,j=i+(+x.dataset.gm);var t=G[i];G[i]=G[j];G[j]=t;changed();draw();where(w.id,'');});});
   b.querySelectorAll('[data-gr]').forEach(function(x){x.addEventListener('click',function(){w.gallery.splice(+x.dataset.gr,1);changed();draw();where(w.id,'');});});
   b.querySelector('#gAdd').addEventListener('click',function(){pickPhotos(true,function(key){w.gallery=w.gallery||[];w.gallery.push(key);changed();draw();where(w.id,'');});});
-  ltWire(b,w);baWire(b,w);
+  function rd(sel){changed();draw();var c=document.querySelector(sel);if(c)c.scrollIntoView({block:'start'});where(w.id,'');}
+  b.querySelectorAll('[data-ln]').forEach(function(x){x.addEventListener('click',function(){var n=+x.dataset.ln;if(n===LN)return;
+    var filled=w.light.filter(function(pr){return pr&&(pr[0]||pr[1]);}).length;
+    if(n<LN&&filled>n&&!confirm(n?'4~6번 칸의 사진이 빠져요. 3칸으로 줄일까요?':'조명 사진을 모두 빼고 이 칸을 쓰지 않을까요?'))return;
+    var L2=w.light.slice(0,n);while(L2.length<n)L2.push(['','']);w.light=L2;rd('#ltCard');});});
+  b.querySelectorAll('[data-lp]').forEach(function(x){x.addEventListener('click',function(){var i=+x.dataset.lp,j=+x.dataset.ls;pickPhotos(false,function(k){var pr=(w.light[i]||['','']).slice();pr[j]=k;w.light[i]=pr;rd('#ltCard');});});});
+  b.querySelectorAll('[data-xlp]').forEach(function(x){x.addEventListener('click',function(){var i=+x.dataset.xlp,j=+x.getAttribute('data-ls');var pr=(w.light[i]||['','']).slice();pr[j]='';w.light[i]=pr;rd('#ltCard');});});
+  b.querySelectorAll('[data-bp]').forEach(function(x){x.addEventListener('click',function(){var i=+x.dataset.bp,j=+x.dataset.bs;pickPhotos(false,function(k){var pr=(w.ba[i]||['','','']).slice();pr[j]=k;w.ba[i]=pr;rd('#baCard');});});});
+  b.querySelectorAll('[data-xbp]').forEach(function(x){x.addEventListener('click',function(){var i=+x.dataset.xbp,j=+x.getAttribute('data-bs');var pr=(w.ba[i]||['','','']).slice();pr[j]='';w.ba[i]=pr;rd('#baCard');});});
+  b.querySelectorAll('[data-bal]').forEach(function(el){el.addEventListener('input',function(){var i=+el.dataset.bal;var pr=(w.ba[i]||['','','']).slice();pr[2]=el.value;w.ba[i]=pr;changed();});});
+  b.querySelectorAll('[data-bm]').forEach(function(x){x.addEventListener('click',function(){var i=+x.dataset.i,j=i+(+x.dataset.bm);var t=w.ba[i];w.ba[i]=w.ba[j];w.ba[j]=t;rd('#baCard');});});
+  b.querySelectorAll('[data-bd]').forEach(function(x){x.addEventListener('click',function(){if(!confirm('이 Before / After 쌍을 삭제할까요?'))return;w.ba.splice(+x.dataset.bd,1);rd('#baCard');});});
+  var ba0=b.querySelector('#baAdd');if(ba0)ba0.addEventListener('click',function(){w.ba.push(['','','']);rd('#baCard');});
   b.querySelector('#wDel').addEventListener('click',function(){if(!confirm('"'+(w.name||'이 현장')+'"을(를) 지울까요?'))return;var L2=ownWorks();L2.splice(L2.indexOf(w),1);EDIT=null;changed();draw();});
   where(w.id,'');
 }
@@ -934,8 +848,7 @@ function draw(){
   if(same){b.scrollTop=y;window.scrollTo(0,wy);if(fsel){var el=b.querySelector(fsel);if(el&&!el.disabled)el.focus({preventScroll:true});}}
   else b.scrollTop=0;
 }
-var GOEDIT=null;
-function route(){var h=(location.hash||'#home').slice(1);if(!V[h])h='home';if(h!==VIEW)EDIT=GOEDIT||null;GOEDIT=null;VIEW=h;TARGET=null;draw();}
+function route(){var h=(location.hash||'#home').slice(1);if(!V[h])h='home';if(h!==VIEW)EDIT=null;VIEW=h;TARGET=null;draw();}
 function segV(){$('#vseg').style.display='none';$('#vseg').innerHTML=['bw'].map(function(v){return '<button type="button" data-v="'+v+'" aria-pressed="'+(VAR===v)+'">'+({b:'B-K',bw:'B-W'}[v]||v.toUpperCase())+'</button>';}).join('');}
 
 /* ---------- 시작 ---------- */

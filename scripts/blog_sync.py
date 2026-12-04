@@ -207,23 +207,7 @@ def render(lst):
     works = sorted(n for n in os.listdir(os.path.join(ROOT, 'works')) if os.path.isdir(os.path.join(ROOT, 'works', n)))
     urls = STATIC_ROUTES + [f'works/{w}/' for w in works]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    # 페이지 내용이 바뀐 날을 lastmod 로 기록 (scripts/lastmod.json 에 내용 지문 저장)
-    import hashlib, datetime
-    lm_path = os.path.join(ROOT, 'scripts', 'lastmod.json')
-    try: lm = json.load(open(lm_path, encoding='utf-8'))
-    except Exception: lm = {}
-    today = datetime.datetime.utcnow().strftime('%Y-%m-%d')
-    def _fp(u):
-        f = os.path.join(ROOT, u, 'index.html') if u else os.path.join(ROOT, 'index.html')
-        try: t = open(f, encoding='utf-8').read()
-        except Exception: return ''
-        t = re.sub(r'<script[^>]*>.*?</script>', '', t, flags=re.S)  # 스크립트 제외(본문만 비교)
-        return hashlib.sha1(t.encode()).hexdigest()
-    for u in urls:
-        h = _fp(u); e = lm.get(u)
-        if not e or e.get('h') != h: lm[u] = {'h': h, 'd': today}
-    json.dump(lm, open(lm_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-    sm += [f'  <url><loc>{SITE}/{u}</loc><lastmod>{lm[u]["d"]}</lastmod></url>' for u in urls]
+    sm += [f'  <url><loc>{SITE}/{u}</loc></url>' for u in urls]
     # 글 페이지는 원문(네이버)을 canonical 로 두므로 사이트맵에는 목록 페이지만 넣는다
     sm.append('</urlset>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
