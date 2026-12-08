@@ -419,7 +419,7 @@ function U(k){return UP[k]||(IMG+k+'.jpg'+(IMGV[k]||''))}
 function tx(k){return (TX[k]!=null&&TX[k]!=='')?TX[k]:TXD[k]}
 function txh(k){return esc(tx(k)).replace(/\n/g,'<br>')}
 function applyContent(c){C=c||{};UP=C.up||{};TX=C.tx||{};REV=Array.isArray(C.reviews)?C.reviews:[];
- DIM=JSON.parse(JSON.stringify(DEF.DIM));var d=C.dim||{};for(var k in d)DIM[k]=d[k];
+ DIM=JSON.parse(JSON.stringify(DEF.DIM));var d=C.dim||{};for(var k in d){var v=d[k];DIM[k]=(typeof v==='number')?[1000,Math.round(v*1000)]:v}
  if(Array.isArray(C.works)&&C.works.length){var P2={};C.works.forEach(function(w){var b=DEF.P[w.id]||{},o={};for(var x in b)o[x]=b[x];for(var y in w)o[y]=w[y];P2[w.id]=o});P=P2;ORDER=C.works.filter(function(w){return !w.hidden}).map(function(w){return w.id})}
  else{P=JSON.parse(JSON.stringify(DEF.P));ORDER=DEF.ORDER.slice()}
  HERO=(Array.isArray(C.hero)&&C.hero.length)?C.hero.slice():DEF.HERO.slice()}
@@ -429,7 +429,7 @@ window.SG_PREVIEW=function(c,page,target){applyContent(c);FORCE=page||'home';ren
 var LOGO='<img class="lgm" src="'+IMG+'logo-mark-dark.png" alt="" width="30" height="33">',LOGOW='<img class="lgm" src="'+IMG+'logo-mark-white.png" alt="" width="46" height="50">';
 var BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function R(k){var d=DIM[k];return d?d[0]+'/'+d[1]:'3/2'}
+function R(k){var d=DIM[k];return (d&&d[0]&&d[1])?d[0]+'/'+d[1]:'3/2'}
 function im(k,alt,cls){return '<img src="'+U(k)+'" alt="'+esc(alt||'')+'" loading="lazy" decoding="async"'+(cls?' class="'+cls+'"':'')+'>'}
 function lt(pair,alt,style){return '<div class="lt" style="'+(style||'aspect-ratio:'+R(pair[1]))+'"><img class="off-img" src="'+U(pair[0])+'" alt="'+esc(alt||'')+' 조명 꺼짐" loading="lazy"><img class="on-img" src="'+U(pair[1])+'" alt="" loading="lazy"><button class="bulb" aria-pressed="false" aria-label="조명 켜기/끄기">'+BULB+'</button></div>'}
 function ba(b){return '<figure class="baw"><figcaption>'+esc(b[2]||'')+'</figcaption><div class="ba" style="aspect-ratio:'+R(b[1])+'"><img src="'+U(b[1])+'" alt="'+esc(b[2])+' 공사 후" loading="lazy"><div class="bf"><img src="'+U(b[0])+'" alt="'+esc(b[2])+' 공사 전" loading="lazy"></div><span class="tg l">BEFORE</span><span class="tg r">AFTER</span><div class="hd"></div><input type="range" min="0" max="100" value="50" aria-label="공사 전후 비교 위치"></div></figure>'}
