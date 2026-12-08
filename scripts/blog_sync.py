@@ -148,7 +148,7 @@ def page(tpl, title, desc, path, body, canonical=None, og_image=None):
     head = (f'<title>{esc(title)}</title>\n<meta name="description" content="{esc(desc)}">\n'
             f'<link rel="canonical" href="{esc(canonical)}">\n<meta property="og:type" content="article">\n'
             f'<meta property="og:title" content="{esc(title)}">\n<meta property="og:description" content="{esc(desc)}">\n'
-            f'<meta property="og:url" content="{SITE}/{path}">\n<meta property="og:image" content="{esc(og_image or SITE + "/img/d6027.jpg")}">')
+            f'<meta property="og:url" content="{SITE}/{path}">\n<meta property="og:image" content="{esc(og_image or SITE + "/img/og-main.jpg")}">')
     return tpl.replace('<!--HEAD-->', head).replace('<!--BODY-->', body)
 
 
