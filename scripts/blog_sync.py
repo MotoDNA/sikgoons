@@ -204,7 +204,10 @@ def render(lst):
             page(tpl, f'{p["title"]} | 식군스인테리어', p.get('summary') or p['title'], f'blog/{p["id"]}/', body,
                  canonical=p['url'], og_image=p.get('thumb')))
     # 사이트맵
-    works = sorted(n for n in os.listdir(os.path.join(ROOT, 'works')) if os.path.isdir(os.path.join(ROOT, 'works', n)))
+    def _listed(n):  # 관리자에서 숨긴 현장(noindex)은 사이트맵에서 뺀다
+        f = os.path.join(ROOT, 'works', n, 'index.html')
+        return os.path.isfile(f) and 'name="robots" content="noindex' not in open(f, encoding='utf-8').read()
+    works = sorted(n for n in os.listdir(os.path.join(ROOT, 'works')) if os.path.isdir(os.path.join(ROOT, 'works', n)) and _listed(n))
     urls = STATIC_ROUTES + [f'works/{w}/' for w in works]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     # 페이지 내용이 바뀐 날을 lastmod 로 기록 (scripts/lastmod.json 에 내용 지문 저장)

@@ -1,4 +1,4 @@
-name: 네이버 블로그 글 가져오기
+name: 네이버 블로그 글·관리자 시공 사례 반영
 on:
   schedule:
     - cron: '17 */3 * * *'   # 3시간마다
@@ -15,10 +15,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install beautifulsoup4
+      - name: 관리자 시공 사례를 검색용 페이지에 반영
+        run: python scripts/works_sync.py || echo '관리자 내용을 못 가져와 이번엔 건너뜀'
       - run: python scripts/blog_sync.py
       - name: 바뀐 내용 저장
         run: |
           git config user.name "sikgoons-blog-bot"
           git config user.email "hello@dnalabs.kr"
-          git add blog sitemap.xml scripts/lastmod.json
-          git diff --cached --quiet || (git commit -m "블로그 글 자동 반영" && git push)
+          git add -A blog works sitemap.xml feed.xml llms.txt scripts/lastmod.json
+          git diff --cached --quiet || (git commit -m "블로그 글·시공 사례 자동 반영" && git push)
