@@ -21,16 +21,14 @@
 - [블로그](https://sikgoons.kr/blog/): 시공 일지
 
 ## 시공 사례
-- [대방노블랜드 6차 42평](https://sikgoons.kr/works/d6/): 톤앤톤을 극대화한 차분한 화이트 그레이.
-- [신창비바패밀리 51평](https://sikgoons.kr/works/sc/): 식군스가 고객과 함께 만들어간 대형 평형.
 - [현진에버빌 복층 49평](https://sikgoons.kr/works/hj/): 유리난간 계단으로 완성한 복층 우드 인테리어.
+- [신창비바패밀리 51평](https://sikgoons.kr/works/sc/): 식군스가 고객과 함께 만들어간 대형 평형.
+- [대방노블랜드 6차 42평](https://sikgoons.kr/works/d6/): 톤앤톤을 극대화한 차분한 화이트 그레이.
 - [반도유보라 5차 36평](https://sikgoons.kr/works/by/): 공간을 부드럽게 채우는 그레이지 톤.
-- [대방노블랜드 8차 38평](https://sikgoons.kr/works/d8/): 오래 머물수록 편안함이 느껴지는 우드와 화이트.
-- [힐데스하임 30평](https://sikgoons.kr/works/hd/): 현관에서 시작되는 밝고 단정한 집.
+- [현진에버빌 IoT 49평](https://sikgoons.kr/works/he/): 원목의 고급스러움과 IoT 스마트홈을 접목한 49평.
 - [양우내안애 1차 24평](https://sikgoons.kr/works/yw/): 고객님과 세밀하게 소통하며 디자인한 24평.
 - [남양산 이편한세상 2차 47평](https://sikgoons.kr/works/np/): 넓은 거실을 감싸는 간접조명과 우드 주방.
-- [경민아파트 30평](https://sikgoons.kr/works/km/): 구축 아파트를 신축처럼 바꾼 전체 리모델링.
-- [현진에버빌 IoT 49평](https://sikgoons.kr/works/he/): 원목의 고급스러움과 IoT 스마트홈을 접목한 49평.
+- [대방노블랜드5차 25평](https://sikgoons.kr/works/wmx75xzb9/): 담백함으로 완성한 인테리어
 - [반도유보라 4차 38평](https://sikgoons.kr/works/b4/): 시야를 막던 신발장을 걷어내 확 트인 38평.
 - [유림노르웨이숲 35평](https://sikgoons.kr/works/yr/): 세탁실·팬트리를 틔워 주방을 넓힌 35평.
 - [신창비바 복층 44평](https://sikgoons.kr/works/s4/): 계단을 새로 디자인하고 우드로 포인트를 준 복층 44평.
